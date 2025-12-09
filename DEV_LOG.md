@@ -104,10 +104,9 @@ The application will be a single-page application (SPA) running entirely in the 
 1.  **[DONE]** Create the basic `index.html` file with the required textareas and buttons, create the initial JavaScript files: `main.js`, `documentProcessor.js`, `ideaAnalyzer.js`, and `ui.js`. Add style.css to make layout usable.
 2. **[DONE]** Set up Jest testing framework.
 3.  **[TODO]** Implement the `parse` function in `documentProcessor.js` with an accompanying TDD test. The first test will be to split a simple string by newlines.
-4. **[DONE]** Set up first test for the `parse` function
-4. **[DONE]** Set up first test for the `parse` function.
+4. **[DONE]** Set up first placeholder test for the `parse` function. (This step was completed as part of step 3's TDD cycle)
 5. **[DONE]** Initial Git commit of project setup and testing framework.
-5.  **[TODO]** Begin implementing the `analyze` function with a simple keyword-matching heuristic for "connectivity".
+6.  **[TODO]** Begin implementing the `analyze` function with a simple keyword-matching heuristic for "connectivity".
 
 ## 5. Instructions for Gemini Code Assist
 
