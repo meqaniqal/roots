@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idea Distiller</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Idea Distiller</h1>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>Source Document</h2>
+                <p>Paste your full text document here. Ideas are typically separated by a newline.</p>
+                <textarea id="sourceDocument" placeholder="Paste your document here..."></textarea>
+                <input type="file" id="fileInput" accept=".txt" style="display: none;">
+                <button id="processButton">Process Document</button>
+            </section>
+
+            <section class="output-section">
+                <h2>Candidate Ideas</h2>
+                <div id="candidateIdeas" class="idea-list">
+                    <!-- Candidate ideas will be rendered here by ui.js -->
+                </div>
+            </section>
+
+            <section class="distill-section">
+                <h2>Distilled Output</h2>
+                <textarea id="distilledOutput" placeholder="Your refined ideas will appear here..."></textarea>
+            </section>
+        </main>
+    </div>
+
+    <script src="documentProcessor.js"></script>
+    <script src="ideaAnalyzer.js"></script>
+    <script src="ui.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
