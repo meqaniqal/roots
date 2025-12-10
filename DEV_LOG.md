@@ -31,6 +31,9 @@ We will employ TDD for core logic to ensure correctness and facilitate refactori
 We are using Jest as our testing framework. Detailed setup instructions, including installation and configuration, can be found in `DEVELOPMENT_SETUP.md`.
 *Note: Jest has been configured and verified to support ES Modules (`import`/`export`) via Babel, and tests are now running successfully.*
 
+### 2.1.2. Learning Path Documentation
+A companion document, `docs/tutorials/LEARNING_PATH.md`, has been created to capture concise explanations of concepts, clarifications, and solutions encountered during development.
+
 ### 2.2. Version Control (Git)
 
 -   All work will be managed using Git.
@@ -106,7 +109,7 @@ The application will be a single-page application (SPA) running entirely in the 
 3.  **[TODO]** Implement the `parse` function in `documentProcessor.js` with an accompanying TDD test. The first test will be to split a simple string by newlines.
 4. **[DONE]** Set up first placeholder test for the `parse` function. (This step was completed as part of step 3's TDD cycle)
 5. **[DONE]** Initial Git commit of project setup and testing framework.
-6.  **[TODO]** Begin implementing the `analyze` function with a simple keyword-matching heuristic for "connectivity".
+6.  **[DONE]** Begin implementing the `analyze` function with a simple keyword-matching heuristic for "connectivity".
 
 ## 5. Instructions for Gemini Code Assist
 
