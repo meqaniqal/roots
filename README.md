@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="idea_distiller_logo.svg" alt="Roots Logo" width="150">
+</p>
+
 # Idea Distiller
 
 ## From Raw Text to Refined Insights with AI
@@ -13,17 +17,9 @@ Whether you're brainstorming, analyzing research, or distilling meeting notes, I
 ## ✨ Features
 
 -   **Document Processing:** Easily paste or load `.txt` files, which are then automatically split into individual "ideas" (lines/sentences).
--   **AI-Powered Analysis (Upcoming):** Integrates with local Ollama models to identify and score ideas based on their potential as "root causes" or unique insights.
--   **Interactive Idea Navigation:** Browse through ideas, mark them for distillation, hide them, or add bookmarks.
--   **Distillation Workflow:** Move selected ideas to a dedicated "Distilled Output" area, where they can be further refined, sorted, and saved.
--   **Ollama Service Integration:** A dedicated service (`ollamaService.js`) handles all interactions with your local Ollama instance, supporting model listing, text generation, and embeddings.
--   **Customizable Prompts:** Manage a library of system prompts to guide AI analysis, with options for chat mode and truncation strategies.
--   **Dynamic Theming:** Cycle through various color themes to personalize your workspace.
--   **Animated Backgrounds & Ambient Music:** Enhance focus and creativity with configurable visualizers and generative ambient music (powered by Tone.js).
--   **Experimental Testbed:** A built-in sandbox for experimenting with JavaScript code and AI interactions.
--   **Corrections & Exclusions:** Manage custom corrections for text areas and define exclusion lists for AI responses.
--   **Session Management:** Save and load your entire workspace (ideas, distilled output, bookmarks, settings) as `.json` files.
--   **Keyboard Shortcuts:** Efficient navigation and interaction with intuitive keyboard commands.
+-   **Root Cause Analysis:** Currently uses basic heuristics (connectivity) to score ideas. Future versions will integrate local AI (Ollama) to identify "root-cause" ideas based on semantic understanding.
+-   **Distillation Workflow:** A dedicated interface to review candidate ideas and refine them into a final "Distilled Collection".
+-   **Local AI Integration (In Progress):** Built to leverage local LLMs via Ollama for privacy-focused, deep text analysis without external API dependencies.
 
 ## 🛠️ Getting Started
 
@@ -137,7 +133,6 @@ This project is licensed under the MIT License.
 ## 🙏 Acknowledgements
 
 -   Ollama for making local LLMs accessible.
--   Tone.js for powerful web audio capabilities.
 -   Jest for a delightful testing experience.
 
 ---
