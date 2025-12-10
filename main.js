@@ -1,14 +1,14 @@
 // main.js
 
 document.addEventListener('DOMContentLoaded', () => {
-    const sourceDocumentTextarea = document.getElementById('sourceDocument');
-    const processButton = document.getElementById('processButton');
+    const sourceDocumentTextarea = document.getElementById('source-text');
+    const analyzeButton = document.getElementById('analyze-button');
     const fileInput = document.getElementById('fileInput');
 
     // Trigger file input click when process button is clicked (for now, will change later)
     // For now, we'll use the process button to trigger file input for testing.
     // This will be replaced with actual processing logic later.
-    processButton.addEventListener('click', () => {
+    analyzeButton.addEventListener('click', () => {
         fileInput.click();
     });
 

@@ -2,8 +2,7 @@
 
 ## From Raw Text to Refined Insights with AI
 
-![Idea Distiller Screenshot Placeholder](https://via.placeholder.com/800x400?text=Screenshot+or+Demo+GIF+Here)
-*(Replace this placeholder with an actual screenshot or GIF of your application in action!)*
+![Idea Distiller Screenshot](roots_scap.png)
 
 ## 🚀 Project Overview
 

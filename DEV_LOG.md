@@ -91,15 +91,15 @@ This plan assumes a standard client-side web application (HTML, CSS, JS).
 
 The application will be a single-page application (SPA) running entirely in the browser for the initial phase.
 
--   **Input:** A `<textarea>` for the user to paste their document.
+-   **Input:** A `<textarea id="source-text">` for the user to paste their document.
 -   **Processing:** A JavaScript module responsible for parsing, analysis, and scoring.
--   **Output:** A dedicated UI section to display candidate ideas.
--   **Distillate:** A final `<textarea>` where the user can drag/send refined ideas.
+-   **Output:** A dedicated UI section (`#candidates-container`) to display candidate ideas.
+-   **Distillate:** A final `<textarea id="distilled-text">` where the user can drag/send refined ideas.
 
 ### 3.2. Core Components & Data Structures
 
 1.  **Document Processor (`documentProcessor.js`):**
-    -   **`parse(text)`:** Takes the raw string from the input textarea. It should split the text into logical units (e.g., sentences, paragraphs, or lines separated by a newline). This is the first step in identifying potential "ideas".
+    -   **`parse(text)`:** Takes the raw string from the input textarea (`#source-text`). It should split the text into logical units (e.g., sentences, paragraphs, or lines separated by a newline). This is the first step in identifying potential "ideas".
     -   **Returns:** An array of `Idea` objects.
 
 2.  **Idea Analyzer (`ideaAnalyzer.js`):**
@@ -128,7 +128,7 @@ The application will be a single-page application (SPA) running entirely in the 
 ### 3.3. UI Manager (`ui.js`)
 
 -   Handles DOM manipulation.
--   **`renderCandidates(ideas)`:** Displays the top-scoring ideas in the candidate area.
+-   **`renderCandidates(ideas)`:** Displays the top-scoring ideas in the candidate area (`#candidates-container`).
 -   Listens for user events (e.g., clicking a button to send an idea to the "distill" textarea).
 
 ## 4. Development Plan & Status

@@ -3,34 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Idea Distiller</title>
+    <title>Roots: Idea Distiller</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>Idea Distiller</h1>
+            <h1>Roots: Idea Distiller</h1>
         </header>
 
         <main>
             <section class="input-section">
-                <h2>Source Document</h2>
+                <h2>1. Source Text</h2>
                 <p>Paste your full text document here. Ideas are typically separated by a newline.</p>
-                <textarea id="sourceDocument" placeholder="Paste your document here..."></textarea>
+                <textarea id="source-text" placeholder="Paste your document here..."></textarea>
                 <input type="file" id="fileInput" accept=".txt" style="display: none;">
-                <button id="processButton">Process Document</button>
+                <button id="analyze-button">Analyze for Root Causes</button>
             </section>
 
             <section class="output-section">
-                <h2>Candidate Ideas</h2>
-                <div id="candidateIdeas" class="idea-list">
+                <h2>2. Root Cause Candidates</h2>
+                <div id="candidates-container" class="idea-list">
                     <!-- Candidate ideas will be rendered here by ui.js -->
                 </div>
             </section>
 
             <section class="distill-section">
-                <h2>Distilled Output</h2>
-                <textarea id="distilledOutput" placeholder="Your refined ideas will appear here..."></textarea>
+                <h2>3. Distilled Collection</h2>
+                <textarea id="distilled-text" placeholder="Your refined ideas will appear here..."></textarea>
             </section>
         </main>
     </div>
