@@ -81,4 +81,76 @@ This demonstrated:
 
 ---
 
+## 4. Ollama Integration & CORS
+
+When integrating a client-side web application with a local API like Ollama, Cross-Origin Resource Sharing (CORS) is a critical consideration. Browsers enforce CORS policies to prevent web pages from making requests to a different origin (domain, protocol, or port) than the one from which the web page was loaded.
+
+### 4.1. Ollama Access Options
+
+There are two primary ways to handle CORS for a local Ollama instance:
+
+1.  **Proxy Server:**
+    *   **Mechanism:** The client-side app makes requests to its own origin (e.g., `/api/ollama`). A small backend server (e.g., Node.js with Express) running on the same origin as the client app receives these requests and forwards them to the actual Ollama API (`http://localhost:11434`).
+    *   **Pros:** Enhanced security (can restrict origins), greater flexibility (request/response modification, authentication, rate limiting).
+    *   **Cons:** Adds complexity (another server process to manage), slight performance overhead (extra network hop).
+
+2.  **Direct Ollama CORS Configuration:**
+    *   **Mechanism:** The Ollama server itself is configured to include `Access-Control-Allow-Origin` headers in its responses, explicitly allowing requests from your app's origin. This is typically done by setting the `OLLAMA_ORIGINS` environment variable (e.g., `OLLAMA_ORIGINS=*` for any origin, or `OLLAMA_ORIGINS=http://localhost:8080` for a specific origin).
+    *   **Pros:** Simplicity (no additional server needed), direct communication (minimal latency).
+    *   **Cons:** Less secure in public-facing applications (allowing `*` can be risky), limited control over advanced request handling.
+
+### 4.2. Rationale for Choosing Direct Ollama CORS Configuration
+
+For the Idea Distiller application, the **direct Ollama CORS configuration** was chosen for its simplicity and efficiency.
+
+*   **Local, Single-User Context:** The application is designed to run locally and interact with a local Ollama instance. In this isolated environment, the security risks associated with `OLLAMA_ORIGINS=*` are negligible, as there's no public exposure.
+*   **Reduced Overhead:** Avoiding a separate proxy server aligns with the project's "Clarity and Simplicity (KISS)" philosophy, minimizing development and operational overhead.
+*   **No Advanced Requirements:** The current scope does not require the advanced features (e.g., request transformation, authentication) that a proxy server would provide.
+
+The `start-ollama-cors.sh` and `start-ollama-cors.bat` scripts automate this configuration, ensuring Ollama is ready for direct interaction from the web application.
+
+
+---
+
+## 4.3. Unit vs. Integration Testing Strategy
+
+This project employs a combined strategy of unit and integration tests to ensure both the correctness of individual components and the successful interaction with external services.
+
+-   **Unit Tests (e.g., `ollamaService.test.js`):**
+    -   **Purpose:** To test individual modules in isolation.
+    -   **Method:** External dependencies (like network calls via `fetch`) are **mocked** to control their responses. This means `fetch` calls are intercepted by Jest, and we provide predefined responses, ensuring tests are fast and deterministic.
+    -   **Benefit:** Fast, reliable, and pinpoint errors within the module's internal logic. They are not affected by network issues or external server status.
+-   **Integration Tests (e.g., `ideaAnalyzer.test.js`'s Ollama reachability test):**
+    -   **Purpose:** To verify that components work together correctly and that external services (like the Ollama server) are properly configured and accessible.
+    -   **Method:** External dependencies are **not mocked** for critical checks, allowing real network calls to be made. This confirms the entire communication chain.
+    -   **Benefit:** Confirms system health, validates environment setup (e.g., Ollama server running, CORS configured), and provides confidence that the application can interact with its external services in a live environment.
+
+---
+
+## 4.4. Version Control (Git/GitHub) Best Practices
+
+Effective version control is crucial for project stability and collaboration. This section details current proficiency, challenges, and best practices.
+
+-   **Current Proficiency:**
+    -   Basic Git operations: `git add`, `git commit`, `git push`.
+    -   Managing ignored files: `.gitignore`.
+    -   Authentication: Personal Access Tokens (PATs).
+    -   Branching: `git branch`, `git checkout`.
+    -   Emergency recovery: `git reset --hard` (used as a last resort for catastrophic errors).
+
+-   **Challenges & Learning Areas:**
+    -   **Merge Conflicts:** Handling and resolving merge conflicts effectively requires a deeper understanding of the code changes and the format in which conflicts are presented.
+    -   **Complex Merges:** Strategies for merging complex branches and understanding the implications of different merge approaches.
+
+-   **Leveraging AI Assistance:**
+    -   The "Central Document Development Process" (see `DEV_LOG.md`) is vital for providing clear context to AI assistants when seeking help with code comparisons or merge conflict resolution. This reduces the need for manual folder imports to provide context.
+
+-   **Best Practices:**
+    -   **Clear Commit Messages:** Following conventions (e.g., Conventional Commits) for descriptive and useful commit messages.
+    -   **Regular Branching:** Using feature branches for new work to isolate changes.
+    -   **Continuous Learning:** Actively seeking to improve Git knowledge and practices to prevent future version control dilemmas.
+
+---
+
 *This document will be updated as new concepts and clarifications arise.*
+

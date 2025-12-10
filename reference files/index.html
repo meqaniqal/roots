@@ -2,29 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Texttractor</title>
-    <link rel="stylesheet" href="styles.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Idea Distiller</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container full-width">
-        <div class="header">
-            <div id="appIconContainer" class="header-title" style="cursor: pointer;">
-                <img src='tractor_icon.png' id="appIcon" title="Toggle simple distraction-free UI" width="32">
-                <h1>TextTractor</h1>
-                <span id="documentTitle" class="document-title"></span>
-            </div>
-            <div class="header-controls">
-                <input type="range" id="fontSizeSlider" min="14" max="24" value="18" step="1" title="Adjust font size">
-                <button id="toggleWidthButton" class="icon-button" title="Toggle full-width mode">↔</button>
-                <button id="colorThemeButton" class="image-button" title="Cycle through color themes"><img src="color.png" height="32px"></button>
-                <label for="fileInput" class="custom-file-upload icon-button" title="Load a .txt content file, or a .json session, prompt, or corrections file">📂</label>
-                <input type="file" id="fileInput" accept=".txt, .json" style="display: none;">
-                <button id="saveSession" class="icon-button" title="Save current session to a .json file">💾</button>
-            </div>
-        </div>
     <div class="container">
         <header>
             <h1>Idea Distiller</h1>
@@ -54,6 +37,21 @@
                         <select id="summarizeModelSelect"></select>
                     </div>
         <main>
+            <div class="header">
+                <div id="appIconContainer" class="header-title" style="cursor: pointer;">
+                    <img src='tractor_icon.png' id="appIcon" title="Toggle simple distraction-free UI" width="32">
+                    <h1>TextTractor</h1>
+                    <span id="documentTitle" class="document-title"></span>
+                </div>
+                <div class="header-controls">
+                    <input type="range" id="fontSizeSlider" min="14" max="24" value="18" step="1" title="Adjust font size">
+                    <button id="toggleWidthButton" class="icon-button" title="Toggle full-width mode">↔</button>
+                    <button id="colorThemeButton" class="image-button" title="Cycle through color themes"><img src="color.png" height="32px"></button>
+                    <label for="fileInput" class="custom-file-upload icon-button" title="Load a .txt content file, or a .json session, prompt, or corrections file">📂</label>
+                    <input type="file" id="fileInput" accept=".txt, .json" style="display: none;">
+                    <button id="saveSession" class="icon-button" title="Save current session to a .json file">💾</button>
+                </div>
+            </div>
             <section class="input-section">
                 <h2>Source Document</h2>
                 <p>Paste your full text document here. Ideas are typically separated by a newline.</p>
@@ -563,29 +561,34 @@
         </div>
 
 
+        <script src="https://unpkg.com/tone@14.7.77/build/Tone.js"></script>
+
+        <!-- Core Logic & Services -->
+        <script src="documentProcessor.js"></script>
+        <script src="ollamaService.js"></script>
+        <script src="ideaAnalyzer.js"></script>
+        <script src="formatting.js"></script>
         <script src="corrections.js"></script>
         <script src="exclusionlist.js"></script>
         <script src="prompt-library.js"></script>
-        <script src="formatting.js"></script>
+        <script src="ambient_composer.js"></script>
+
+        <!-- Managers & Visualizers -->
         <script src="ai-manager.js"></script>
         <script src="testbed.js"></script>
+        <script src="ambient-composer-manager.js"></script>
         <script src="maze-morph.js"></script>
         <script src="color-drift.js"></script>
         <script src="grid-road.js"></script>
         <script src="glitter-flow.js"></script>
-        <script src="https://unpkg.com/tone@14.7.77/build/Tone.js"></script>
         <script src="genetic-art.js"></script>
-        <script src="ambient-composer-manager.js"></script>
         <script src="structural-visualizer.js"></script>
-        <script src="Tone.js"></script>
         <script src="inteliviz.js"></script>
         <script src="animation-manager.js"></script>
-        <script src="ambient_composer.js"></script>
+
+        <!-- UI and Main Application Logic -->
+        <script src="ui.js"></script>
         <script src="main.js"></script>
     </body>
-    <script src="documentProcessor.js"></script>
-    <script src="ideaAnalyzer.js"></script>
-    <script src="ui.js"></script>
-    <script src="main.js"></script>
 </body>
 </html>

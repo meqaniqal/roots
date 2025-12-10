@@ -20,6 +20,12 @@ This document outlines the steps required to set up your local development envir
     ```bash
     npm install --save-dev jest
     ```
+
+3.  **Install Property-Based Testing Library (Optional):**
+    For advanced testing scenarios like probabilistic input generation, you can install `fast-check`:
+    ```bash
+    npm install --save-dev fast-check
+    ```
     This will add `jest` to your `package.json`'s `devDependencies`.
 
 3.  **Configure `package.json` for Testing:**
@@ -56,8 +62,62 @@ Once Jest is installed and configured, you can run your tests from the terminal 
 ```bash
 npm test
 ```
+## 4. Ollama Setup
 
-## 4. Project Structure
+To enable the Idea Distiller application to communicate with your local Ollama instance, you need to ensure Ollama is running with CORS (Cross-Origin Resource Sharing) enabled. We've provided helper scripts for this.
+
+1.  **Install Ollama:** If you haven't already, download and install Ollama from ollama.ai. Pull any models you intend to use (e.g., `ollama pull llama2`, `ollama pull nomic-embed-text`).
+
+2.  **Run the CORS-enabled Launcher Script:**
+    Navigate to the `scripts/` directory in your project's root.
+
+    *   **On Windows:**
+        ```bash
+        .\start-ollama-cors.bat
+        ```
+    *   **On macOS/Linux:**
+        ```bash
+        ./start-ollama-cors.sh
+        ```
+    These scripts will configure Ollama for CORS (if not already done), ensure Ollama is running, and then launch `index.html` in your browser.
+
+## 5. Terminal Setup (Optional)
+
+For an enhanced development experience, particularly with file and directory autosuggestions in your terminal, configuring your shell is highly recommended. This guide focuses on Zsh, common on macOS/Linux.
+
+### 5.1. Zsh Autosuggestions (macOS/Linux)
+
+If you use Zsh (default on macOS Catalina+), the `zsh-autosuggestions` plugin provides command suggestions as you type, based on your history and completions.
+
+1.  **Install `oh-my-zsh` (if not already installed):**
+    ```bash
+    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+    ```
+
+2.  **Install `zsh-autosuggestions` plugin:**
+    ```bash
+    git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+    ```
+
+3.  **Enable the plugin in your `.zshrc`:**
+    Open `~/.zshrc` (e.g., `code ~/.zshrc`) and add `zsh-autosuggestions` to the `plugins=(...)` array.
+    Example:
+    ```bash
+    plugins=(
+        git
+        zsh-autosuggestions
+        # ... other plugins
+    )
+    ```
+
+4.  **Apply changes:**
+    ```bash
+    source ~/.zshrc
+    ```
+    Or open a new terminal tab/window. Suggestions will appear in a faint color; press `->` (right arrow) to accept.
+
+
+## 6. Project Structure
 
 -   **Test Files:** Tests will reside in a `__tests__` directory or be named `*.test.js` (e.g., `documentProcessor.test.js`).
 
